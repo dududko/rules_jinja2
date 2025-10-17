@@ -1,0 +1,16 @@
+load("@rules_python//python:defs.bzl", "py_binary")
+
+# Python script that renders Jinja2 templates
+py_binary(
+    name = "render_template",
+    srcs = ["render_template.py"],
+    visibility = ["//jinja2:__subpackages__"],
+    deps = [
+        "@jinja2_deps//jinja2",
+        "@jinja2_deps//pyyaml",
+    ],
+)
+
+exports_files([
+    "jinja2_template.bzl",
+])

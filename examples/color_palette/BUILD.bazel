@@ -1,0 +1,56 @@
+load("//jinja2:defs.bzl", "jinja2_template")
+load("@rules_python//python:defs.bzl", "py_binary", "py_library", "py_test")
+
+# Generate Color enum from YAML spec
+jinja2_template(
+    name = "generate_colors",
+    template = "colors_enum.py.j2",
+    out = "colors.py",
+    data = ["colors_spec.yaml"],
+)
+
+# Generate Palette class from YAML spec
+jinja2_template(
+    name = "generate_palette",
+    template = "palette_class.py.j2",
+    out = "palette.py",
+    data = ["palette_spec.yaml"],
+)
+
+# Library with generated types
+py_library(
+    name = "generated_code",
+    srcs = [
+        ":generate_colors",
+        ":generate_palette",
+    ],
+    imports = ["../.."],
+    visibility = ["//visibility:public"],
+)
+
+# Static application code that uses the generated types
+py_library(
+    name = "color_app",
+    srcs = ["color_app.py"],
+    deps = [":generated_code"],
+    imports = ["../.."],
+    visibility = ["//visibility:public"],
+)
+
+# Binary to run the color application demo
+py_binary(
+    name = "color_app_demo",
+    srcs = ["color_app.py"],
+    main = "color_app.py",
+    deps = [":generated_code"],
+    imports = ["../.."],
+    visibility = ["//visibility:public"],
+)
+
+# Test for the color application
+py_test(
+    name = "color_app_test",
+    srcs = ["color_app_test.py"],
+    deps = [":color_app"],
+    imports = ["../.."],
+)

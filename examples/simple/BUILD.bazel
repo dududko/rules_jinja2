@@ -1,0 +1,20 @@
+load("//jinja2:defs.bzl", "jinja2_template")
+load("@bazel_skylib//rules:diff_test.bzl", "diff_test")
+
+# Simple template example with substitutions
+jinja2_template(
+    name = "greeting",
+    template = "greeting.txt.j2",
+    out = "greeting.txt",
+    substitutions = {
+        "name": "World",
+        "language": "English",
+    },
+)
+
+# Test that verifies generated output matches expected
+diff_test(
+    name = "greeting_test",
+    file1 = ":greeting",
+    file2 = "greeting_expected.txt",
+)

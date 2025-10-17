@@ -1,0 +1,11 @@
+# Examples root BUILD file
+
+filegroup(
+    name = "all_examples",
+    srcs = [
+        "//examples/simple:all_outputs",
+        "//examples/code_gen:generated_files",
+        "//examples/python_gen:generated_files",
+    ],
+    visibility = ["//visibility:public"],
+)

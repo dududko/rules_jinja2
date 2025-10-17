@@ -1,0 +1,5 @@
+# Public API for jinja2 rules
+
+exports_files([
+    "defs.bzl",
+])
